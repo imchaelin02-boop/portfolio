@@ -1,0 +1,1174 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IM+Fell+English:ital@0;1&family=Space+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f2ead8;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+    color: #1a1008;
+}
+
+/* ── 1층 HERO (화면에 액자처럼 완전 고정 설정) ── */
+.hero {
+    position: fixed; /* 화면 상단에 박제처리 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f2ead8; /* 뒤 레이어가 비치지 않게 불투명 필수 */
+    padding: 60px 40px;
+    z-index: 1; /* 가장 아래에 배치 */
+}
+
+/* 배경 줄무늬 (원고지 느낌) */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 38px,
+        rgba(26, 16, 8, 0.04) 38px,
+        rgba(26, 16, 8, 0.04) 39px
+    );
+    pointer-events: none;
+}
+
+/* 잡지 상단 날짜/호수 라인 */
+.hero::after {
+    content: 'VOL. 01  ·  2026  ·  INFORMATION SECURITY';
+    position: absolute;
+    top: 24px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: rgba(26, 16, 8, 0.35);
+    border-bottom: 1px solid rgba(26, 16, 8, 0.12);
+    padding-bottom: 12px;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 900;
+    color: #1a1008;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.2em;
+    text-align: center;
+    position: relative;
+}
+
+/* 제목 밑 장식선 */
+.main-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: #8b1a1a;
+    margin: 16px auto 0;
+}
+
+.sub-title {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #8b1a1a;
+    letter-spacing: 0.08em;
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+/* ── 잡지 카드 슬라이드 ── */
+.magazine-wrapper {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: scrollLoop 25s linear infinite;
+}
+
+.magazine-wrapper.pause {
+    animation-play-state: paused;
+}
+
+@keyframes scrollLoop {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.book {
+    width: 260px;
+    height: 380px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 1s ease;
+    flex-shrink: 0;
+}
+
+.book-cover {
+    width: 100%;
+    height: 100%;
+    background: #faf5e9;
+    border: 1px solid rgba(26, 16, 8, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    box-shadow:
+        4px 4px 0px rgba(139, 26, 26, 0.15),
+        8px 8px 20px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-cover:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow:
+        6px 6px 0px rgba(139, 26, 26, 0.2),
+        12px 12px 30px rgba(0,0,0,0.18);
+}
+
+/* 카드 상단 빨간 띠 */
+.book-cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: #8b1a1a;
+}
+
+/* 카드 호수 */
+.book-cover::after {
+    content: attr(data-num);
+    position: absolute;
+    top: 1.2rem;
+    left: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(26, 16, 8, 0.3);
+}
+
+/* 카드 배경 대각선 워터마크 */
+.book-cover-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 900;
+    color: rgba(26, 16, 8, 0.03);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+}
+
+.book-cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #1a1008;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.book-cover-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: #8b1a1a;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+}
+
+.book-content {
+    display: none;
+}
+
+/* ── 오버레이 ── */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 6, 2, 0.7);
+    z-index: 9999;
+    display: none;
+}
+
+.overlay.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-content {
+    width: 90vw;
+    max-width: 1100px;
+    max-height: 85vh;
+    background: #faf5e9;
+    animation: popIn 0.3s ease;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+
+/* 왼쪽 페이지 */
+.book-page-left {
+    width: 50%;
+    background: #f2ead8;
+    padding: 60px 50px;
+    border-right: 1px solid rgba(26,16,8,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 왼쪽 페이지 번호 */
+.book-page-left::after {
+    content: attr(data-page);
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(26,16,8,0.25);
+}
+
+/* 오른쪽 페이지 */
+.book-page-right {
+    width: 50%;
+    background: #faf5e9;
+    padding: 60px 50px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* 오른쪽 페이지 번호 */
+.book-page-right::after {
+    content: attr(data-page);
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(26,16,8,0.25);
+}
+
+/* 가운데 책등 그림자 */
+.book-spine {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 20px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.08),
+        rgba(0,0,0,0.02) 40%,
+        rgba(0,0,0,0.02) 60%,
+        rgba(0,0,0,0.08)
+    );
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 상단 빨간 띠 */
+.overlay-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: #8b1a1a;
+    z-index: 20;
+}
+
+/* 왼쪽 큰 타이틀 */
+.page-big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 900;
+    color: #1a1008;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.page-big-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: #8b1a1a;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.page-divider {
+    width: 40px;
+    height: 2px;
+    background: #8b1a1a;
+    margin: 0 auto;
+}
+
+/* 오른쪽 내용 */
+.page-section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: #8b1a1a;
+    border-bottom: 1px solid rgba(139,26,26,0.2);
+    padding-bottom: 8px;
+    margin-bottom: 1.2rem;
+    margin-top: 2rem;
+    text-transform: uppercase;
+}
+
+.page-section-title:first-child {
+    margin-top: 0;
+}
+
+.page-content-text {
+    font-family: 'IM Fell English', serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #3a2a1a;
+    margin-bottom: 0.4rem;
+}
+
+.page-content-list {
+    list-style: none;
+    padding: 0;
+}
+
+.page-content-list li {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #3a2a1a;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.page-content-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #8b1a1a;
+}
+
+/* 오버레이 상단 빨간 띠 */
+.overlay-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: #8b1a1a;
+}
+
+.overlay-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #1a1008;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(26,16,8,0.15);
+}
+
+.overlay-content p,
+.overlay-content li {
+    font-family: 'IM Fell English', serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #3a2a1a;
+    margin-bottom: 0.4rem;
+}
+
+.overlay-content ul {
+    padding-left: 1.2rem;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── 웨이브 연결 ── */
+.section-wave {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    margin-top: -2px;
+    background: #f2ead8;
+}
+
+.section-wave svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 💥 1층 고정으로 사라진 공간 확보를 위해 첫번째 웨이브 밀어 올리기 설정 */
+.hero-wave {
+    position: relative;
+    z-index: 2; /* 2층 타임라인 도입부 역할을 하므로 우선순위 격상 */
+    margin-top: 100vh; /* 첫 뷰포트 크기만큼을 여백으로 미뤄두어 스크롤 시 순차적으로 등장 */
+    background: transparent;
+}
+
+/* ── 2층 타임라인 (3층이 올라올 때까지 확실한 디딤돌 고정 역할) ── */
+.career-section {
+    position: relative;
+    top: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #f5f0e4; /* 불투명 배경 필수 */
+    padding: 100px 50px 120px;
+    z-index: 2; /* 1층보다 위, 3층 진입 시에는 덮이도록 점수 제어 */
+}
+
+/* 2층 배경 줄무늬 (기존 유지) */
+.career-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 38px,
+        rgba(26, 16, 8, 0.03) 38px,
+        rgba(26, 16, 8, 0.03) 39px
+    );
+    pointer-events: none;
+}
+
+.career-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: #1a1008;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.career-title::before {
+    content: '— CAREER TIMELINE —';
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: #8b1a1a;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.career-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: #8b1a1a;
+    margin: 16px auto 80px;
+}
+
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.timeline::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    background: rgba(139, 26, 26, 0.3);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    margin-bottom: 60px;
+}
+
+.timeline-item.left {
+    left: 0;
+    padding-right: 80px;
+}
+
+.timeline-item.right {
+    left: 50%;
+    padding-left: 80px;
+}
+
+/* 가운데 선 동그라미 */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #8b1a1a;
+    border: 2px solid #f5f0e4;
+    border-radius: 50%;
+    top: 28px;
+    z-index: 1;
+}
+
+.timeline-item.left::before {
+    right: -5px;
+}
+
+.timeline-item.right::before {
+    left: -5px;
+}
+
+.timeline-content {
+    width: 100%;
+    background: #faf5e9;
+    border: 1px solid rgba(26, 16, 8, 0.1);
+    border-top: 3px solid #8b1a1a;
+    padding: 24px 28px;
+    transition: .4s;
+    position: relative;
+}
+
+.timeline-content:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.timeline-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #8b1a1a;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.timeline-content p {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #3a2a1a;
+}
+
+/* 스크롤 등장 */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── 2층 → 3층 경계선 웨이브 (3층과 한 몸이 되어 밀고 올라가도록 세팅) ── */
+.section-wave-2 {
+    position: relative;
+    z-index: 3; 
+    background: #f5f0e4;
+    margin-bottom: -2px;
+    overflow: visible; /* ★ 스티커가 잘리지 않고 위로 삐져나갈 수 있게 허용 */
+}
+
+.section-wave-2 svg {
+    position: relative;
+    z-index: 1; /* ★ SVG 배경은 아래로 깔리게 세팅 */
+    display: block;
+    width: 100%;
+}
+
+/* 스티커들이 담긴 부모 상자 */
+.section-wave-2 .sticker-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: -40px;        /* ◀ [수정] 0에서 -40px로 변경하여 스티커 위치를 전체적으로 위로 올립니다! */
+    left: 0;
+    z-index: 10;       /* ★ SVG 파도(z-index: 1)보다 숫자를 높여서 무조건 파도 위로 띄움 */
+    pointer-events: none; /* 클릭 이벤트를 방해하지 않도록 처리 */
+}
+
+/* 개별 스티커들의 공통적인 특성 (원래 코드 형태에 맞춤) */
+.section-wave-2 .floating-sticker {
+    position: absolute;
+    pointer-events: auto; /* 이미지 자체는 다시 마우스 동작을 먹게 변경 */
+    border-radius: 50%;   /* 원형 유지 보장 */
+}
+
+/* 스티커 안의 이미지도 둥글게 깎이도록 안전장치 추가 */
+.section-wave-2 .floating-sticker img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+
+
+/* ── 3층 클로징 (가장 위에서 2층까지 차례대로 완벽하게 덮는 최상단 레이어) ── */
+.closing-section {
+    position: relative;
+    z-index: 3; /* 레이어 순위를 높여서 스크롤 시 하단에서 상단으로 덮어 올라오도록 처리 */
+    width: 100%;
+    min-height: 100vh; /* 화면 채우기 확보 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 40px;
+    background-color: #481d09; /* 💥 중요: 웨이브 fill 색상(#481d09)과 통일하여 겹칠 때 어색함 방지 */
+    overflow: hidden;
+}
+
+.vision-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    max-width: 1000px;
+}
+
+.vision-box {
+    width: 45%;
+    padding: 40px;
+    border-left: 1px solid #7d2d2d;
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1s ease;
+}
+
+/* 텍스트 색상 가독성 조정 (어두운 배경에 맞게 살짝 수정) */
+.vision-num { color: #faf5e9; font-size: 0.8rem; }
+.vision-box h3 { color: #faf5e9; font-size: 1.8rem; margin: 15px 0; }
+.vision-box p { color: #d3c9b3; line-height: 1.6; }
+
+/* ── 등장 애니메이션 ── */
+.vision-box.to-right { opacity: 0; transform: translateX(-50px); }
+.vision-box.to-left { opacity: 0; transform: translateX(50px); }
+
+/* 섹션 등장 클래스 */
+.closing-section.active .vision-box.to-right,
+.closing-section.active .vision-box.to-left {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.closing-meta {
+    margin-top: 60px;
+    text-align: center;
+    color: #a89f8d;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+}
+
+.closing-eyebrow{
+    color: white;
+}
+
+/* ==========================================================================
+   [타임라인 이미지 박스] 및 [슬라이딩 애니메이션]
+   ========================================================================== */
+
+/* 이미지 박스 기본 레이아웃 스타일 */
+.timeline-img-box {
+    width: 100%;
+    height: 200px;
+    background: #faf5e9;
+    border: 1px solid rgba(11, 10, 9, 0.1);
+    padding: 6px;
+    box-shadow: 4px 4px 0px rgba(139, 26, 26, 0.05);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(10%) contrast(95%);
+}
+
+/* 왼쪽에서 오른쪽으로 싹 채워지면서 열리는 듯한 슬라이드 인 연출 효과 */
+.slide-in-right {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0); 
+    transform: translateX(-30px) translateY(0) !important;
+    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                clip-path 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                transform 1.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+/* 스크롤이 도달하여 active 클래스가 붙었을 때 원상복구 */
+.slide-in-right.active {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0) translateY(0) !important;
+}
+
+/* ── 원형 스티커 부모 설정 및 영역 지정 ── */
+.sticker-wrapper {
+    position: absolute;
+    bottom: -80px; /* 2층 하단 경계선과 웨이브가 만나는 지점으로 내림 */
+    left: 0;
+    width: 100%;
+    height: 200px;
+    pointer-events: none; /* 마우스 스크롤이나 클릭 이벤트를 방해하지 않음 */
+    z-index: 15; /* 웨이브 배경보다 무조건 위에 뜨도록 레이어 순위 상향 */
+}
+
+/* ── 원형 스티커 공통 서식 ── */
+.floating-sticker {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #faf5e9;
+    border: 3px solid #611c09; 
+    box-shadow: 5px 12px 24px rgba(0, 0, 0, 0.25); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* 둥둥 움직이는 기본 애니메이션 세팅 */
+    animation: floatingEffect 4s ease-in-out infinite;
+}
+
+.floating-sticker img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── 세 개 스티커 배치 엇갈리게 설정 ── */
+.sticker-scooter {
+    left: 12%;
+    top: -45px;
+    width: 130px;
+    height: 130px;
+    animation-duration: 3.8s;
+}
+
+.sticker-bird {
+    left: 26%;
+    bottom: -20px;
+    width: 150px;
+    height: 150px;
+    animation-duration: 4.6s;
+    animation-delay: 0.4s;
+}
+
+.sticker-coffee {
+    right: 15%;
+    bottom: -30px;
+    width: 160px;
+    height: 160px;
+    animation-duration: 4.2s;
+    animation-delay: 0.8s;
+}
+
+/* ── 자연스럽게 위아래로 움직이고 회전하는 키프레임 ── */
+@keyframes floatingEffect {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(2deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+
+
+/* ✍️ 에디터 노트 & 필기체 서명 레이아웃 */
+.editor-note-container {
+    max-width: 800px;
+    margin: 80px auto 40px;
+    text-align: right; /* 서명을 오른쪽으로 정렬해 잡지 레이아웃 느낌 강조 */
+    position: relative;
+    padding-right: 50px;
+    
+    /* 처음엔 투명하게 숨겨둠 (스크롤 애니메이션용) */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 3층 섹션이 활성화(active)되면 스르륵 등장 */
+.closing-section.active .editor-note-container {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 감성적인 한 줄 인용구 */
+.editor-quote {
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #c9bda5; /* 부드러운 샌드 베이지 색상 */
+    letter-spacing: 1px;
+    margin-bottom: -5px; /* 서명 글자와 자연스럽게 살짝 겹치도록 마진 조절 */
+    opacity: 0.85;
+}
+
+/* 핵심: 캘리그라피 필기체 서명 효과 */
+.editor-signature {
+    /* 구글에서 받아온 친필 캘리그라피 스타일 폰트 적용 */
+    font-family: 'Monsieur La Doulaise', cursive; 
+    
+    font-size: 64px; /* 필기체는 선이 얇아 큼직하게 줘야 이쁩니다 */
+    color: #f5f0e4;  /* 밝은 미색으로 고급스러운 대비 */
+    font-weight: 400;
+    
+    /* 찐 서명처럼 보이도록 살짝 오른쪽 위로 6도 정도 회전 */
+    display: inline-block;
+    transform: rotate(-6deg); 
+    
+    user-select: none; /* 드래그 방지로 이미지 스티커 같은 느낌 부여 */
+    opacity: 0.9;
+    
+    /* 펜으로 슥 쓴 듯한 텍스트 그림자 효과 (입체감 살리기) */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15); 
+}
+
+/* 모바일 화면 맞춤 반응형 설정 */
+@media (max-width: 768px) {
+    .editor-note-container {
+        text-align: center;
+        padding-right: 0;
+        margin-top: 50px;
+    }
+    .editor-quote {
+        font-size: 13px;
+    }
+    .editor-signature {
+        font-size: 52px;
+        margin-top: 5px;
+        transform: rotate(-4deg);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   main.css 맨 끝에 붙여넣으세요
+   ===================================================== */
+
+/* ── 스크롤바 ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f2ead8; }
+::-webkit-scrollbar-thumb { background: #8b1a1a; border-radius: 2px; }
+::selection { background: rgba(139, 26, 26, 0.2); color: #1a1008; }
+
+/* ══════════════════════════════════════════
+   HERO 섹션 — 배경 대형 장식 문구
+   hero::before 는 기존에 줄무늬로 사용 중이므로
+   별도 클래스 요소를 추가하는 방식으로 처리
+   ══════════════════════════════════════════ */
+
+/* hero 안에 넣을 장식 문구 wrapper */
+.hero-deco-text {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* 왼쪽 대형 EDITORIAL 세로 문구 */
+.hero-deco-text::before {
+    content: 'EDITORIAL';
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(26, 16, 8, 0.04);
+    letter-spacing: 0.3em;
+    white-space: nowrap;
+}
+
+/* 오른쪽 대형 세로 문구 */
+.hero-deco-text::after {
+    content: 'PORTFOLIO';
+    position: absolute;
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(26, 16, 8, 0.04);
+    letter-spacing: 0.3em;
+    white-space: nowrap;
+}
+
+/* hero 배경 중앙 하단 장식 문구 */
+.hero-bottom-deco {
+    position: absolute;
+    bottom: 140px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-bottom-deco span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.5em;
+    color: rgba(26, 16, 8, 0.18);
+    text-transform: uppercase;
+}
+
+/* hero 좌측 하단 연도 스탬프 */
+.hero-stamp {
+    position: absolute;
+    bottom: 60px;
+    left: 60px;
+    width: 80px;
+    height: 80px;
+    border: 2px solid rgba(139, 26, 26, 0.2);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-stamp::before {
+    content: '2026';
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(139, 26, 26, 0.3);
+    letter-spacing: 0.05em;
+}
+
+.hero-stamp::after {
+    content: 'VOL.01';
+    font-family: 'Space Mono', monospace;
+    font-size: 0.4rem;
+    color: rgba(139, 26, 26, 0.25);
+    letter-spacing: 0.15em;
+    margin-top: 2px;
+}
+
+/* hero 우측 하단 장식 */
+.hero-corner-deco {
+    position: absolute;
+    bottom: 60px;
+    right: 60px;
+    pointer-events: none;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.hero-corner-deco span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.42rem;
+    letter-spacing: 0.25em;
+    color: rgba(26, 16, 8, 0.2);
+    text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════
+   CAREER 섹션 — 배경 장식
+   ══════════════════════════════════════════ */
+
+/* career 섹션 우측 배경 대형 문구 */
+.career-section::after {
+    content: 'TIMELINE';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(26, 16, 8, 0.03);
+    letter-spacing: 0.3em;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+}
+
+/* 타임라인 카드 — 우측 상단 작은 날짜 스탬프 */
+.timeline-content::after {
+    content: 'ISSUE';
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.38rem;
+    letter-spacing: 0.25em;
+    color: rgba(139, 26, 26, 0.35);
+    border: 1px solid rgba(139, 26, 26, 0.2);
+    padding: 2px 6px;
+}
+
+/* 타임라인 카드 좌측 붉은 세로선 포인트 */
+.timeline-content {
+    border-left: 3px solid rgba(139, 26, 26, 0.15);
+}
+
+/* 타임라인 이미지 하단 캡션 라인 */
+.timeline-img-box::after {
+    content: 'ARCHIVE PHOTO';
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.38rem;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.65);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.timeline-img-box {
+    position: relative;
+}
+
+/* ══════════════════════════════════════════
+   CLOSING 섹션 — 배경 장식
+   ══════════════════════════════════════════ */
+
+/* closing 배경 대형 워터마크 */
+.closing-watermark {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 13vw, 10rem);
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.025);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* closing 상단 가로 장식선 3중 */
+.closing-top-rule {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.closing-top-rule span {
+    display: block;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.closing-top-rule span:nth-child(2) {
+    background: rgba(139, 26, 26, 0.5);
+    height: 2px;
+}
+
+/* vision-box 호버 */
+.vision-box:hover {
+    border-left-color: #8b1a1a;
+    transform: translateY(-5px);
+}
+
+/* vision-box 번호 스탬프 느낌 */
+.vision-num {
+    font-family: 'Space Mono', monospace;
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 2px 8px;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.2em;
+}
+
+/* ══════════════════════════════════════════
+   BOOK 카드 — 추가 장식
+   ══════════════════════════════════════════ */
+
+/* 카드 하단 장식 라인 */
+.book-cover-sub::before {
+    content: '— ';
+}
+.book-cover-sub::after {
+    content: ' —';
+}
+
+/* ══════════════════════════════════════════
+   반응형
+   ══════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .hero-deco-text::before,
+    .hero-deco-text::after {
+        font-size: 3rem;
+    }
+    .hero-stamp {
+        left: 20px;
+        bottom: 40px;
+    }
+    .hero-corner-deco {
+        right: 20px;
+        bottom: 40px;
+    }
+    .closing-watermark {
+        font-size: 3.5rem;
+    }
+}
+
+
+
+
+

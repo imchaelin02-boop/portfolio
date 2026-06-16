@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="icon" href="../images/fabicon.png" type="image/png">
+    <!-- ✍️ [추가] 에디터 필기체 서명(Signature)을 위한 구글 프리미엄 폰트 연동 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<section class="hero">
+    <h1 class="main-title">Portfolio</h1>
+    <p class="sub-title">Information Security Portfolio - About Lim Chaelin</p>
+
+    <div class="magazine-wrapper">
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.01">
+                <div class="book-cover-bg">AM</div>
+                <div class="book-cover-title">PROFILE</div>
+                <div class="book-cover-sub">프로필 & 소개</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="01">
+                    <div class="page-big-num">No. 01</div>
+                    <div class="page-big-title">ABOUT<br>ME</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="02">
+                    <div class="page-section-title">PROFILE</div>
+                    <p class="page-content-text">임채린 Limchaelin</p>
+                    <p class="page-content-text">2006년 8월 28일</p>
+                    <p class="page-content-text">수원대학교 정보보호학과 전공</p>
+                    <div class="page-section-title">GOAL</div>
+                    <p class="page-content-text">보안이 단단한 서비스를 만드는 개발자가 되고 싶습니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.02">
+                <div class="book-cover-bg">SK</div>
+                <div class="book-cover-title">SKILLS</div>
+                <div class="book-cover-sub">기술 스택</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="03">
+                    <div class="page-big-num">No. 02</div>
+                    <div class="page-big-title">SKILLS</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="04">
+                    <div class="page-section-title">MAIN LANGUAGES</div>
+                    <ul class="page-content-list">
+                        <li>Java</li>
+                        <li>C</li>
+                        <li>Python</li>
+                    </ul>
+                    <div class="page-section-title">WEB & DB</div>
+                    <ul class="page-content-list">
+                        <li>HTML / CSS / JavaScript</li>
+                        <li>SQL</li>
+                    </ul>
+                    <div class="page-section-title">TOOLS</div>
+                    <ul class="page-content-list">
+                        <li>Linux Master 자격증</li>
+                        <li>GitHub 공식 자격증</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.03">
+                <div class="book-cover-bg">PJ</div>
+                <div class="book-cover-title">PROJECT</div>
+                <div class="book-cover-sub">프로젝트</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="05">
+                    <div class="page-big-num">No. 03</div>
+                    <div class="page-big-title">PROJECT</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="06">
+                    <div class="page-section-title">PROJECT</div>
+                    <p class="page-content-text">2학년: 한이음 프로젝트 - 대중교통 보조 시스템</p>
+                    <p class="page-content-text">2학년: AES 암호화 프로그램 개발</p>
+                    <p class="page-content-text">3학년: 네트워크 패킷 분석기</p>
+                    <p class="page-content-text">3학년: 웹 취약점 진단 실습 프로젝트</p>
+
+                    <div class="page-section-title">TECH STACK</div>
+                    <ul class="page-content-list">
+                        <li>React Native</li>
+                        <li>Algorithm: AES-128</li>
+                        <li>Front-end: HTML, CSS, JavaScript</li>
+                        <li>OS: Linux(Ubuntu)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.04">
+                <div class="book-cover-bg">AW</div>
+                <div class="book-cover-title">AWARDS</div>
+                <div class="book-cover-sub">수상 & 활동</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="07">
+                    <div class="page-big-num">No. 04</div>
+                    <div class="page-big-title">AWARDS</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="08">
+                    <div class="page-section-title">ACTIVITIES</div>
+                    <ul class="page-content-list">
+                        <li>2026 한이음 ICT 멘토링 프로젝트 우수상</li>
+                        <li>2026 정보보호 전공 프로젝트 경진대회 장려상</li>
+                        <li>2027 네트워크·보안 실습 경진대회 우수상</li>
+                        <li>2027 웹 보안 취약점 분석 경진대회 장려상</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.01">
+                <div class="book-cover-bg">AM</div>
+                <div class="book-cover-title">PROFILE</div>
+                <div class="book-cover-sub">프로필 & 소개</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="01">
+                    <div class="page-big-num">No. 01</div>
+                    <div class="page-big-title">ABOUT<br>ME</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="02">
+                    <div class="page-section-title">PROFILE</div>
+                    <p class="page-content-text">임채린 Limchaelin</p>
+                    <p class="page-content-text">2006년 8월 28일</p>
+                    <p class="page-content-text">수원대학교 정보보호학과 전공</p>
+                    <div class="page-section-title">GOAL</div>
+                    <p class="page-content-text">보안이 단단한 서비스를 만드는 개발자가 되고 싶습니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.02">
+                <div class="book-cover-bg">SK</div>
+                <div class="book-cover-title">SKILLS</div>
+                <div class="book-cover-sub">기술 스택</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="03">
+                    <div class="page-big-num">No. 02</div>
+                    <div class="page-big-title">SKILLS</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="04">
+                    <div class="page-section-title">MAIN LANGUAGES</div>
+                    <ul class="page-content-list">
+                        <li>Java</li>
+                        <li>C</li>
+                        <li>Python</li>
+                    </ul>
+                    <div class="page-section-title">WEB & DB</div>
+                    <ul class="page-content-list">
+                        <li>HTML / CSS / JavaScript</li>
+                        <li>SQL</li>
+                    </ul>
+                    <div class="page-section-title">TOOLS</div>
+                    <ul class="page-content-list">
+                        <li>Linux Master 자격증</li>
+                        <li>GitHub 공식 자격증</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.03">
+                <div class="book-cover-bg">PJ</div>
+                <div class="book-cover-title">PROJECT</div>
+                <div class="book-cover-sub">프로젝트</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="05">
+                    <div class="page-big-num">No. 03</div>
+                    <div class="page-big-title">PROJECT</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="06">
+                    <div class="page-section-title">PROJECT</div>
+                    <p class="page-content-text">2학년: 한이음 프로젝트 - 대중교통 보조 시스템</p>
+                    <p class="page-content-text">2학년: AES 암호화 프로그램 개발</p>
+                    <p class="page-content-text">3학년: 네트워크 패킷 분석기</p>
+                    <p class="page-content-text">3학년: 웹 취약점 진단 실습 프로젝트</p>
+
+                    <div class="page-section-title">TECH STACK</div>
+                    <ul class="page-content-list">
+                        <li>React Native</li>
+                        <li>Algorithm: AES-128</li>
+                        <li>Front-end: HTML, CSS, JavaScript</li>
+                        <li>OS: Linux(Ubuntu)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="book" onclick="toggleBook(this)">
+            <div class="book-cover" data-num="No.04">
+                <div class="book-cover-bg">AW</div>
+                <div class="book-cover-title">AWARDS</div>
+                <div class="book-cover-sub">수상 & 활동</div>
+            </div>
+            <div class="book-content">
+                <div class="book-page-left" data-page="07">
+                    <div class="page-big-num">No. 04</div>
+                    <div class="page-big-title">AWARDS</div>
+                    <div class="page-divider"></div>
+                </div>
+                <div class="book-spine"></div>
+                <div class="book-page-right" data-page="08">
+                    <div class="page-section-title">ACTIVITIES</div>
+                    <ul class="page-content-list">
+                        <li>2026 한이음 ICT 멘토링 프로젝트 우수상</li>
+                        <li>2026 정보보호 전공 프로젝트 경진대회 장려상</li>
+                        <li>2027 네트워크·보안 실습 경진대회 우수상</li>
+                        <li>2027 웹 보안 취약점 분석 경진대회 장려상</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✚ 추가: hero 배경 장식 요소들 -->
+    <div class="hero-deco-text"></div>
+    <div class="hero-stamp"></div>
+    <div class="hero-corner-deco">
+        <span>Information Security</span>
+        <span>Lim Chaelin</span>
+    </div>
+    <div class="hero-bottom-deco">
+        <span>Est. 2025 · Suwon University · Security & Development</span>
+    </div>
+
+</section>
+
+<!-- 1층 고정으로 인해 발생하는 공간 공백을 메우고 밀어 올리는 첫 번째 경계선 영역 -->
+<div class="section-wave hero-wave">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#f5f0e4"
+            d="M0,128L60,144C120,160,240,192,360,186.7C480,181,600,139,720,133.3C840,128,960,160,1080,186.7C1200,213,1320,235,1380,245.3L1440,256L1440,320L0,320Z">
+        </path>
+    </svg>
+</div>
+
+<section class="career-section">
+    <h2 class="career-title">Career Timeline</h2>
+    <div class="timeline">
+        <div class="timeline-item left reveal">
+            <div class="timeline-content">
+                <h3>2025</h3>
+                <p>-수원대학교 정보보호학과 입학</p>
+                <p>-c언어 중심 학습 : 테트리스 구현을 통한 c언어 문법 및 기본 학습</p>
+                <p>-글로벌 소통 및 기술 집중 학습 : 영어, 중국어, 일본어를 바탕으로 한 외국어 학습</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right reveal slide-in-right">
+            <div class="timeline-img-box">
+                <img src="../images/clanguage.png" alt="Timeline Image 1">
+            </div>
+        </div>
+
+        <div class="timeline-item left reveal slide-in-right">
+            <div class="timeline-img-box">
+                <img src="../images/hanium.png" alt="Timeline Image 2">
+            </div>
+        </div>
+
+        <div class="timeline-item right reveal">
+            <div class="timeline-content">
+                <h3>2026</h3>
+                <p>-Java, Linux , Algorithms , WebProgramming 학습</p>
+                <p>-[한이음 ICT 멘토링 프로젝트] 참가: 공공 데이터 API 연동 및 실제 사용자 편의를 고려한 대중교통 보조 시스템 어플리케이션 설계 및 협업 프로세스 경험</p>
+                <p>-AES 암호화 프로그램 개발 프로젝트 수행 : 대칭키 암호화 알고리즘(AES-128)의 작동 원리를 코드로 직접 구현하고, 데이터 전송 및 저장 시 보안성 검증 기법 체득</p>
+            </div>
+        </div>
+
+        <div class="timeline-item left reveal">
+            <div class="timeline-content">
+                <h3>2027</h3>
+                <p>-관계형 데이터베이스(RDB/SQL) 설계 및 Web Security 심화 메커니즘 분석</p>
+                <p>-[웹 어플리케이션 취약점 진단 및 모의해킹 실습 프로젝트] 수행: OWASP Top 10(SQL Injection, XSS 등) 기반 모의 공격 환경을 구축하고, 시나리오별 보안 취약점 식별 및 소스코드 레벨 시큐어 코딩(Secure Coding) 방어 대책 수립</p>
+                <p>-Linux 환경에서 보안 실습 진행Linux(Ubuntu) 엔터프라이즈 환경 실무 보안 및 시스템 관리 실습: 파일 시스템 구조, 권한 제어, 로그 분석, 서버 보안 설정 최적화 프로세스 마스터</p>  
+                <p>-팀 프로젝트 및 협업 경험 축적</p>    
+            </div>
+        </div>
+
+        <div class="timeline-item right reveal slide-in-right">
+            <div class="timeline-img-box">
+                <img src="../images/team.jpg" alt="Timeline Image 3">
+            </div>
+        </div>
+
+        <div class="timeline-item right reveal">
+            <div class="timeline-content">
+                <h3>2028</h3>
+                <p>-취업 포트폴리오 기획 및 제작: 학부 과정 동안 수행한 프로젝트들의 아키텍처 설계도, 취약점 리포트, 트러블슈팅(Troubleshooting) 경험 시각화</p>
+                <p>-'Secure-by-Design' 서비스 구현 능력을 갖춘 실무형 기술 내재화</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2층 → 3층 경계선 웨이브 (스티커를 내부에 배치하여 레이어 간섭 해결) -->
+<div class="section-wave section-wave-2">
+    <div class="sticker-wrapper">
+        <div class="floating-sticker sticker-scooter">
+            <img src="../images/security.jpg" alt="Scooter Sticker">
+        </div>
+        <div class="floating-sticker sticker-bird">
+            <img src="../images/security3.jpg" alt="Bird Sticker">
+        </div>
+        <div class="floating-sticker sticker-coffee">
+            <img src="../images/security4.png" alt="Coffee Sticker">
+        </div>
+    </div>
+
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#481d09"
+            d="M0,160L60,149.3C120,139,240,117,360,122.7C480,128,600,160,720,165.3C840,171,960,149,1080,138.7C1200,128,1320,128,1380,128L1440,128L1440,320L0,320Z">
+        </path>
+    </svg>
+</div>
+
+<section class="closing-section closing-reveal">
+    <div class="closing-inner">
+        <div class="closing-eyebrow">— FUTURE VISION —</div>
+
+        <!-- ✚ 추가: closing 상단 3중 장식선 -->
+        <div class="closing-top-rule">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <div class="vision-container">
+            <div class="vision-box to-right">
+                <span class="vision-num">01</span>
+                <h3>Secure Architect</h3>
+                <p>
+                    다양한 프로젝트 경험과 개발을 위한 학습까지 습득함으로써 보안이라는 분야에 저의 역량을 극대화 하여 발휘하는 보안 전문가가 되고싶습니다. 꾸준히 학습하며 비즈니스의 성장에 발맞춰 가겠습니다.
+                </p>
+            </div>
+
+            <div class="vision-box to-left">
+                <span class="vision-num">02</span>
+                <h3>Continuous Trust</h3>
+                <p>
+                    전공 지식과 개발 역량을 융합하여 사용자가 안심할 수 있는 환경을 만들고 싶습니다. 기술의 변화에 발맞추어 끊임없이 학습하고, 신뢰받는 단단한 인프라를 구축해 나갈 것입니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- ✍️ [추가 완료] 에디터 명언 노트 & 우측 정렬 필기체 서명 컴포넌트 배치 -->
+        <div class="editor-note-container">
+            <p class="editor-quote">"Security is not a product, but a continuous process."</p>
+            <div class="editor-signature">Chaelin Lim</div>
+        </div>
+
+        <div class="closing-meta">
+            <span>LIM CHAE RIN</span>
+            <span>·</span>
+            <span>INFORMATION SECURITY</span>
+        </div>
+    </div>
+
+    <!-- ✚ 추가: closing 배경 대형 워터마크 -->
+    <div class="closing-watermark">SECURITY</div>
+
+</section>
+
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+    <div class="overlay-content" id="overlayContent"></div>
+</div>
+
+<script src="../js/stb.js"></script>
+</body>
+</html>
